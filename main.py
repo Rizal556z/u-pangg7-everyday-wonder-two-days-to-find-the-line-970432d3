@@ -8,6 +8,8 @@ no trailing newline.
 
 import os
 
+MAX_LEN = 200
+
 ENTRY = (
     "The lift mirror caught me mid-yawn, and for one floor "
     "I was a stranger politely holding the door open for myself."
@@ -22,7 +24,7 @@ def validate(path: str) -> str:
     """
     with open(path, "r", encoding="utf-8", newline="") as f:
         text = f.read()
-    assert 1 <= len(text) <= 200, f"char count {len(text)} outside 1-200"
+    assert 1 <= len(text) <= MAX_LEN, f"char count {len(text)} outside 1-{MAX_LEN}"
     assert text.strip(), "entry is only white space"
     assert not text.endswith("\n"), "trailing newline after the sentence"
     assert "\n" not in text, "entry must be a single line"
